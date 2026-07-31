@@ -10,5 +10,8 @@ out/
 # Docs
 docs/
 
+# Flare Soldeer dependencies
+dependencies/
+
 # Dotenv file
 .env
