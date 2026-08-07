@@ -7,6 +7,7 @@ pragma solidity 0.8.30;
 // import { IAssetManager } from "flare-periphery/src/flare/IAssetManager.sol";
 // import { IFAsset } from "flare-periphery/src/flare/IFAsset.sol";
 // import { ContractRegistry } from "flare-periphery/src/flare/ContractRegistry.sol";
+// import {FtsoV2Interface} from "@flarenetwork/flare-periphery-contracts/coston2/TestFtsoV2Interface.sol";
 
 // IMPORT INGTERFACES TOO.
 
