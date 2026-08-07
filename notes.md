@@ -1,0 +1,6 @@
+- use flare data availability api
+- can i build or integrate sth about attestation using fdc to this loopback project
+- ![alt text](image.png)
+- integrate and yieldcoin to your existing project.
+- an autonomous capital allocation ERC 4626 vault, its powered by Chainlink CRE to hunt for onchain DeFi opportunities in real time and executes swaps, transactions autonomously without any human intervention.
+- GHOST (Generalized Heuristic for Obfuscated Settlement and Transfer) is a decentralized lending protocol where interest rates are determined through sealed bid discriminatory price auctions. Lenders submit encrypted rate bids that only the Chainlink Confidential Runtime Environment can decrypt, preventing front running and ensuring truthful price discovery. Each lender earns their individual bid rate rather than a blended pool rate, eliminating the free rider problem that plagues traditional DeFi lending.

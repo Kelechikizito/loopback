@@ -7,18 +7,10 @@ pragma solidity 0.8.30;
 // import { IAssetManager } from "flare-periphery/src/flare/IAssetManager.sol";
 // import { IFAsset } from "flare-periphery/src/flare/IFAsset.sol";
 // import { ContractRegistry } from "flare-periphery/src/flare/ContractRegistry.sol";
-// import {FtsoV2Interface} from "@flarenetwork/flare-periphery-contracts/coston2/TestFtsoV2Interface.sol";
+// import {FtsoV2Interface} from "@flarenetwork/flare-periphery-contracts/coston2/FtsoV2Interface.sol"; // primary interface for interacting with the ftsov2
 
 // IMPORT INGTERFACES TOO.
 
 contract Counter {
-    uint256 public number;
-
-    function setNumber(uint256 newNumber) public {
-        number = newNumber;
-    }
-
-    function increment() public {
-        number++;
-    }
+    FtsoV2Interface ftsoV2 = ContractRegistry.getFtsoV2(); 
 }
