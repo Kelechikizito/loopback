@@ -38,3 +38,24 @@ Looking at the ecosystem chart, a few concrete options:
 - **Consider Sceptre's liquid staking (sFLR)** as a second collateral/yield source alongside FXRP — diversifies where the auto-repay yield comes from, which is a nice v2 feature to mention in your roadmap even if you don't build it for the deadline.
 
 **Scope check**: pick one — either the USDX-as-debt-token swap (cheap, just changes which token you integrate) or the yield-receipt token (more build time, bigger differentiator). Don't try both before Aug 14.
+
+## Good to know — that changes the cost/benefit math. Here's the most defensible way to build it without derailing the rest of the project.
+
+## Best-fit FCC feature for Loopback: TEE-verified harvest keeper
+
+- Instead of a plain cron script calling `harvestAndRepay()`, wrap that trigger logic in a **Flare Compute Extension (FCE)** running on a TEE machine.
+- The TEE verifiably executes the "check yield, trigger repayment" logic, signs the result with its TEE identity, and that signature is what actually calls your contract — not a trusted-by-you script.
+- This is the cleanest fit because it maps to a real FCC capability (secure offchain computation with integrity guarantees) instead of forcing privacy/cross-chain features you don't need.
+
+## Concrete steps
+
+1. **Start with the FCC getting-started guide** and an example extension — don't build the Docker/TEE setup from scratch, adapt an existing template.
+2. **Define your FCE's job narrowly**: read collateral/debt state → compute yield to harvest → emit a signed instruction to call `harvestAndRepay()` on `SelfRepayVault`.
+3. **Registration**: your TEE machine needs to register onchain with an attestation proof (code version hash of your Docker image) before it can be trusted.
+4. **Wire the instruction relay**: Flare's data providers/cosigners pick up your instruction event, sign it, relay to the TEE, which executes and signs the result back to your contract.
+5. **Fallback plan**: keep your basic keeper script as backup in case FCC access is unstable during the hackathon window — swap to TEE-triggered calls once confirmed working, don't block your core demo on it.
+
+## Scope guardrail
+
+- This is additive, not foundational — `SelfRepayVault`, Firelight, Kinetic/Morpho integration should all work standalone first. FCC upgrades _how_ the trigger is verified, it doesn't change _what_ the loan product does.
+- Budget this as a stretch feature you attempt after the core loop works end-to-end on Coston2 — if FCC setup eats too much time, you still have a complete, judgeable product without it.
