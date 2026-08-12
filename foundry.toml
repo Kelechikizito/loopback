@@ -4,6 +4,7 @@ out = "out"
 libs = ["lib", "dependencies"]
 remappings = [
     "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts",
+    "@flarenetwork/flare-periphery-contracts/=dependencies/flare-periphery-0.1.52/src/",
 ]
 
 [dependencies]
