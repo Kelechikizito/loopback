@@ -2,6 +2,9 @@
 src = "src"
 out = "out"
 libs = ["lib", "dependencies"]
+remappings = [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts",
+]
 
 [dependencies]
 flare-periphery = "0.1.52"
