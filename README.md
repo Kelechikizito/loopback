@@ -1,3 +1,7 @@
+# NOTICE
+
+This repo is archived to be unarchived in the future.
+
 ## About
 
 Loopback is a self-repaying loan product on Flare. Users deposit FXRP into a yield-generating vault (Firelight), borrow a stablecoin against it (Kinetic/Morpho), and instead of manually repaying, the yield their collateral earns is automatically harvested and applied to the debt until it's paid off — at which point they withdraw their FXRP, untouched. It closes the gap between "earn yield" and "pay down debt," which none of Flare's existing lending markets (Kinetic, Enosys, Morpho) currently automate.
